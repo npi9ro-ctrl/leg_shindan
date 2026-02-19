@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>脚が痩せない原因 診断</title>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&family=Shippori+Mincho:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fdf8f3;
+    --text: #2a1f14;
+    --accent-pink: #e8637a;
+    --accent-blue: #5b8fa8;
+    --accent-green: #7aad8f;
+    --card-bg: #fff;
+    --border: #e8ddd4;
+    --shadow: rgba(42,31,20,0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 0 0 60px;
+  }
+
+  header {
+    background: linear-gradient(135deg, #e8637a 0%, #c94f6a 50%, #a33a55 100%);
+    color: white;
+    text-align: center;
+    padding: 48px 20px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 30% 50%, rgba(255,255,255,0.12) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, rgba(255,255,255,0.08) 0%, transparent 50%);
+  }
+
+  header h1 {
+    font-family: 'Shippori Mincho', serif;
+    font-size: clamp(1.6rem, 5vw, 2.6rem);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    position: relative;
+    line-height: 1.4;
+  }
+
+  header p {
+    margin-top: 12px;
+    font-size: 0.95rem;
+    opacity: 0.88;
+    position: relative;
+  }
+
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+
+  /* Progress */
+  .progress-wrap {
+    padding: 28px 0 0;
+  }
+
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.82rem;
+    color: #888;
+    margin-bottom: 8px;
+  }
+
+  .progress-bar {
+    height: 6px;
+    background: var(--border);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-pink), #f0a0b0);
+    border-radius: 99px;
+    transition: width 0.4s cubic-bezier(.4,0,.2,1);
+    width: 0%;
+  }
+
+  /* Question card */
+  .question-card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    border: 1.5px solid var(--border);
+    box-shadow: 0 4px 24px var(--shadow);
+    padding: 32px 28px;
+    margin-top: 24px;
+    animation: slideUp 0.35s ease;
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .q-number {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: var(--accent-pink);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+
+  .q-text {
+    font-family: 'Shippori Mincho', serif;
+    font-size: clamp(1rem, 3vw, 1.2rem);
+    font-weight: 700;
+    line-height: 1.7;
+    margin-bottom: 24px;
+  }
+
+  .choices {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .choice-btn {
+    background: var(--bg);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 18px;
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    font-size: 0.95rem;
+    color: var(--text);
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s;
+    line-height: 1.5;
+  }
+
+  .choice-btn:hover {
+    border-color: var(--accent-pink);
+    background: #fdf0f2;
+    transform: translateX(4px);
+  }
+
+  .choice-btn.selected {
+    border-color: var(--accent-pink);
+    background: linear-gradient(135deg, #fef0f2, #fdf8f3);
+    color: var(--accent-pink);
+    font-weight: 700;
+  }
+
+  /* Nav */
+  .nav-row {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  .btn-prev {
+    background: none;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 22px;
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    font-size: 0.92rem;
+    color: #888;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-prev:hover { border-color: #bbb; color: #555; }
+
+  .btn-next {
+    flex: 1;
+    background: linear-gradient(135deg, var(--accent-pink), #c94f6a);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 14px 22px;
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.05em;
+  }
+
+  .btn-next:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(232,99,122,0.35); }
+  .btn-next:disabled { opacity: 0.4; cursor: default; transform: none; box-shadow: none; }
+
+  /* Result */
+  .result-section {
+    display: none;
+    animation: slideUp 0.4s ease;
+  }
+
+  .result-header {
+    text-align: center;
+    padding: 36px 20px 24px;
+  }
+
+  .result-header h2 {
+    font-family: 'Shippori Mincho', serif;
+    font-size: clamp(1.4rem, 4vw, 2rem);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .result-header p {
+    color: #777;
+    font-size: 0.9rem;
+  }
+
+  .result-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .result-card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    border: 2px solid transparent;
+    padding: 26px 24px;
+    box-shadow: 0 4px 20px var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .result-card.primary {
+    border-color: var(--accent-pink);
+  }
+
+  .result-card.secondary {
+    border-color: var(--accent-blue);
+  }
+
+  .result-card.tertiary {
+    border-color: var(--accent-green);
+  }
+
+  .result-card .badge {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    padding: 4px 12px;
+    border-radius: 99px;
+    margin-bottom: 14px;
+  }
+
+  .primary .badge { background: #fde8ec; color: var(--accent-pink); }
+  .secondary .badge { background: #e6f1f7; color: var(--accent-blue); }
+  .tertiary .badge { background: #e8f5ed; color: var(--accent-green); }
+
+  .result-card h3 {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .result-card .score-bar-wrap {
+    margin: 12px 0 16px;
+  }
+
+  .score-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: #888;
+    margin-bottom: 6px;
+  }
+
+  .score-bar {
+    height: 8px;
+    background: #f0ebe5;
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .score-fill {
+    height: 100%;
+    border-radius: 99px;
+    transition: width 1s cubic-bezier(.4,0,.2,1) 0.3s;
+    width: 0%;
+  }
+
+  .primary .score-fill { background: linear-gradient(90deg, var(--accent-pink), #f0a0b0); }
+  .secondary .score-fill { background: linear-gradient(90deg, var(--accent-blue), #93bfd4); }
+  .tertiary .score-fill { background: linear-gradient(90deg, var(--accent-green), #aed9bb); }
+
+  .result-card p {
+    font-size: 0.9rem;
+    line-height: 1.75;
+    color: #555;
+  }
+
+  .tips {
+    background: #fdf8f3;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-top: 14px;
+    font-size: 0.85rem;
+    line-height: 1.7;
+    border-left: 3px solid;
+  }
+
+  .primary .tips { border-color: var(--accent-pink); }
+  .secondary .tips { border-color: var(--accent-blue); }
+  .tertiary .tips { border-color: var(--accent-green); }
+
+  .tips-title {
+    font-weight: 700;
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    margin-bottom: 6px;
+  }
+
+  .primary .tips-title { color: var(--accent-pink); }
+  .secondary .tips-title { color: var(--accent-blue); }
+  .tertiary .tips-title { color: var(--accent-green); }
+
+  .retry-btn {
+    display: block;
+    margin: 32px auto 0;
+    background: none;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 13px 36px;
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    font-size: 0.95rem;
+    color: #888;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.05em;
+  }
+
+  .retry-btn:hover { border-color: var(--accent-pink); color: var(--accent-pink); }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🦵 脚が痩せない原因<br>セルフ診断</h1>
+  <p>12の質問で、あなたの脚太りタイプを分析します</p>
+</header>
+
+<div class="container">
+  <!-- Quiz section -->
+  <div id="quiz-section">
+    <div class="progress-wrap">
+      <div class="progress-label">
+        <span id="q-current">1 / 12</span>
+        <span id="q-pct">0%</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+    </div>
+
+    <div class="question-card" id="question-card">
+      <div class="q-number" id="q-num">Q1</div>
+      <div class="q-text" id="q-text"></div>
+      <div class="choices" id="choices"></div>
+      <div class="nav-row">
+        <button class="btn-prev" id="btn-prev" onclick="prevQ()">← 戻る</button>
+        <button class="btn-next" id="btn-next" onclick="nextQ()" disabled>次へ →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Result section -->
+  <div class="result-section" id="result-section">
+    <div class="result-header">
+      <h2>診断結果</h2>
+      <p>あなたの脚太りの原因タイプはこちらです</p>
+    </div>
+    <div class="result-cards" id="result-cards"></div>
+    <button class="retry-btn" onclick="restart()">🔄 もう一度診断する</button>
+  </div>
+</div>
+
+<script>
+// Each question: text, choices [{label, scores: {edema, cold, tension}}]
+const questions = [
+  {
+    text: "夕方になると、足首やふくらはぎがパンパンに張る感じがある",
+    choices: [
+      { label: "よくある", scores: { edema: 3, cold: 0, tension: 0 } },
+      { label: "たまにある", scores: { edema: 1, cold: 0, tension: 0 } },
+      { label: "あまりない", scores: { edema: 0, cold: 0, tension: 0 } },
+    ]
+  },
+  {
+    text: "朝と夜で足のサイズが変わると感じる（靴がきつくなるなど）",
+    choices: [
+      { label: "かなり変わる", scores: { edema: 3, cold: 0, tension: 0 } },
+      { label: "少し変わる", scores: { edema: 1, cold: 0, tension: 0 } },
+      { label: "変わらない", scores: { edema: 0, cold: 0, tension: 0 } },
+    ]
+  },
+  {
+    text: "脚を触ると、冷たく感じることが多い",
+    choices: [
+      { label: "いつも冷たい", scores: { edema: 1, cold: 3, tension: 0 } },
+      { label: "ときどき冷たい", scores: { edema: 0, cold: 1, tension: 0 } },
+      { label: "温かい", scores: { edema: 0, cold: 0, tension: 0 } },
+    ]
+  },
+  {
+    text: "普段の食事で塩分・しょっぱいものをよく食べる",
+    choices: [
+      { label: "かなり好き・よく食べる", scores: { edema: 2, cold: 0, tension: 0 } },
+      { label: "ほどほど", scores: { edema: 1, cold: 0, tension: 0 } },
+      { label: "あまり食べない", scores: { edema: 0, cold: 0, tension: 0 } },
+    ]
+  },
+  {
+    text: "冷たい飲み物・アイスクリームをよく食べる",
+    choices: [
+      { label: "毎日のように食べる", scores: { edema: 0, cold: 3, tension: 0 } },
+      { label: "週に数回", scores: { edema: 0, cold: 1, tension: 0 } },
+      { label: "ほとんど食べない", scores: { edema: 0, cold: 0, tension: 0 } },
+    ]
+  },
+  {
+    text: "デスクワークや立ち仕事など、同じ姿勢が長く続く",
+    choices: [
+      { label: "1日6時間以上", scores: { edema: 2, cold: 1, tension: 0 } },
+      { label: "3〜6時間程度", scores: { edema: 1, cold: 0, tension: 0 } },
+      { label: "あまりない", scores: { edema: 0, cold: 0, tension: 0 } },
+    ]
+  },
+  {
+    text: "ふくらはぎや太ももを触ると、硬くて張っている感じがある",
+    choices: [
+      { label: "かなり硬い・筋張っている", scores: { edema: 0, cold: 0, tension: 3 } },
+      { label: "少し硬い", scores: { edema: 0, cold: 0, tension: 1 } },
+      { label: "柔らかい", scores: { edema: 0, cold: 0, tension: 0 } },
+    ]
+  },
+  {
+    text: "運動（ランニング・スクワットなど）をよくするのに、脚が細くならない",
+    choices: [
+      { label: "そう感じる", scores: { edema: 0, cold: 0, tension: 3 } },
+      { label: "少し思う", scores: { edema: 0, cold: 0, tension: 1 } },
+      { label: "運動はあまりしない", scores: { edema: 0, cold: 0, tension: 0 } },
+    ]
+  },
+  {
+    text: "湯船に浸からず、シャワーだけで済ませることが多い",
+    choices: [
+      { label: "ほぼ毎日シャワーだけ", scores: { edema: 1, cold: 2, tension: 0 } },
+      { label: "週に2〜3回は湯船に浸かる", scores: { edema: 0, cold: 1, tension: 0 } },
+      { label: "毎日湯船に浸かる", scores: { edema: 0, cold: 0, tension: 0 } },
+    ]
+  },
+  {
+    text: "運動後やトレーニング後にストレッチをしない",
+    choices: [
+      { label: "ほとんどしない", scores: { edema: 0, cold: 0, tension: 3 } },
+      { label: "たまにする", scores: { edema: 0, cold: 0, tension: 1 } },
+      { label: "毎回しっかりする", scores: { edema: 0, cold: 0, tension: 0 } },
+    ]
+  },
+  {
+    text: "手足が冷えて、なかなか寝つけないことがある",
+    choices: [
+      { label: "よくある", scores: { edema: 0, cold: 3, tension: 0 } },
+      { label: "たまにある", scores: { edema: 0, cold: 1, tension: 0 } },
+      { label: "ない", scores: { edema: 0, cold: 0, tension: 0 } },
+    ]
+  },
+  {
+    text: "ヒールや足に合わない靴を日常的に履いている",
+    choices: [
+      { label: "ほぼ毎日", scores: { edema: 1, cold: 0, tension: 2 } },
+      { label: "週に数回", scores: { edema: 0, cold: 0, tension: 1 } },
+      { label: "ほとんど履かない", scores: { edema: 0, cold: 0, tension: 0 } },
+    ]
+  },
+];
+
+let current = 0;
+let answers = Array(questions.length).fill(null);
+let scores = { edema: 0, cold: 0, tension: 0 };
+
+function render() {
+  const q = questions[current];
+  document.getElementById('q-num').textContent = `Q${current + 1}`;
+  document.getElementById('q-current').textContent = `${current + 1} / ${questions.length}`;
+  const pct = Math.round(current / questions.length * 100);
+  document.getElementById('q-pct').textContent = pct + '%';
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('q-text').textContent = q.text;
+
+  const choicesEl = document.getElementById('choices');
+  choicesEl.innerHTML = '';
+  q.choices.forEach((c, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'choice-btn' + (answers[current] === i ? ' selected' : '');
+    btn.textContent = c.label;
+    btn.onclick = () => selectChoice(i);
+    choicesEl.appendChild(btn);
+  });
+
+  document.getElementById('btn-prev').style.visibility = current === 0 ? 'hidden' : 'visible';
+  const isLast = current === questions.length - 1;
+  const nextBtn = document.getElementById('btn-next');
+  nextBtn.textContent = isLast ? '結果を見る ✓' : '次へ →';
+  nextBtn.disabled = answers[current] === null;
+}
+
+function selectChoice(i) {
+  answers[current] = i;
+  document.querySelectorAll('.choice-btn').forEach((b, idx) => {
+    b.className = 'choice-btn' + (idx === i ? ' selected' : '');
+  });
+  document.getElementById('btn-next').disabled = false;
+}
+
+function nextQ() {
+  if (answers[current] === null) return;
+  if (current < questions.length - 1) {
+    current++;
+    render();
+    document.getElementById('question-card').style.animation = 'none';
+    void document.getElementById('question-card').offsetWidth;
+    document.getElementById('question-card').style.animation = 'slideUp 0.35s ease';
+  } else {
+    showResult();
+  }
+}
+
+function prevQ() {
+  if (current > 0) { current--; render(); }
+}
+
+function calcScores() {
+  const s = { edema: 0, cold: 0, tension: 0 };
+  answers.forEach((ans, qi) => {
+    if (ans === null) return;
+    const sc = questions[qi].choices[ans].scores;
+    s.edema += sc.edema;
+    s.cold += sc.cold;
+    s.tension += sc.tension;
+  });
+  return s;
+}
+
+function showResult() {
+  const s = calcScores();
+  const max = Math.max(s.edema, s.cold, s.tension);
+  const maxPossible = { edema: 14, cold: 13, tension: 12 };
+
+  document.getElementById('quiz-section').style.display = 'none';
+  const rs = document.getElementById('result-section');
+  rs.style.display = 'block';
+
+  // Sort by score descending
+  const types = [
+    { key: 'edema', score: s.edema, max: maxPossible.edema,
+      label: 'むくみ型', icon: '💧',
+      desc: '体内に余分な水分が溜まりやすい状態です。塩分過多・長時間の同じ姿勢・水分代謝の低下が主な原因。脚が夕方になると太くなる、押すと跡が残るなどの特徴があります。',
+      tips: ['塩分を控え、カリウム豊富な食材（バナナ・きゅうり）を積極的に摂る', '毎日の足首回し・ふくらはぎ揉みでリンパを流す', '就寝時に脚を10〜15cm高くする', 'アルコール・カフェインを控える']
+    },
+    { key: 'cold', score: s.cold, max: maxPossible.cold,
+      label: '冷え型', icon: '❄️',
+      desc: '血行不良による体の冷えが脂肪燃焼を妨げています。冷えにより代謝が下がり、脂肪が燃えにくくなるほか、むくみも起こりやすくなります。',
+      tips: ['毎日湯船に浸かり、芯から体を温める（38〜40℃を15分）', '冷たい飲み物・食べ物を控え、温かいものを積極的に摂る', 'ウォーキングや軽いスクワットで下半身の血行を促進', 'ショウガ・シナモンなど体を温める食材を取り入れる']
+    },
+    { key: 'tension', score: s.tension, max: maxPossible.tension,
+      label: '筋肉の張り型', icon: '💪',
+      desc: '使い過ぎや使い方の偏りで、筋肉が硬く張っています。ストレッチ不足・ハードな脚トレ・ヒール靴による負担が蓄積し、脚が太く見えます。',
+      tips: ['トレーニング後は必ず10分以上のストレッチを行う', '毎日就寝前にふくらはぎ・太ももをほぐすセルフマッサージを習慣化', 'ヒール靴の使用頻度を減らし、インソールを活用', '脚だけでなく、全身バランスよく鍛えるプログラムにする']
+    },
+  ].sort((a, b) => b.score - a.score);
+
+  const classes = ['primary', 'secondary', 'tertiary'];
+  const rankLabels = ['🥇 最も当てはまる', '🥈 次に当てはまる', '🥉 少し当てはまる'];
+
+  const container = document.getElementById('result-cards');
+  container.innerHTML = '';
+
+  types.forEach((t, i) => {
+    const pct = Math.round(t.score / t.max * 100);
+    const card = document.createElement('div');
+    card.className = `result-card ${classes[i]}`;
+    card.innerHTML = `
+      <span class="badge">${rankLabels[i]}</span>
+      <h3>${t.icon} ${t.label}</h3>
+      <div class="score-bar-wrap">
+        <div class="score-label"><span>該当度</span><span>${pct}%</span></div>
+        <div class="score-bar"><div class="score-fill" data-pct="${pct}"></div></div>
+      </div>
+      <p>${t.desc}</p>
+      <div class="tips">
+        <div class="tips-title">✅ 改善のポイント</div>
+        ${t.tips.map(tip => `• ${tip}`).join('<br>')}
+      </div>
+    `;
+    container.appendChild(card);
+  });
+
+  // Animate bars
+  setTimeout(() => {
+    document.querySelectorAll('.score-fill').forEach(el => {
+      el.style.width = el.dataset.pct + '%';
+    });
+  }, 100);
+}
+
+function restart() {
+  current = 0;
+  answers = Array(questions.length).fill(null);
+  document.getElementById('result-section').style.display = 'none';
+  document.getElementById('quiz-section').style.display = 'block';
+  render();
+}
+
+render();
+</script>
+</body>
+</html>
